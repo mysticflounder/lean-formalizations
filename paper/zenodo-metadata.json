@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "Formalizations in discrete geometry and additive combinatorics in Lean 4",
+    "creators": [
+      {
+        "name": "McKenna, Adam"
+      }
+    ],
+    "description": "We describe a library of Lean 4 formalizations built on Mathlib. Its completed parts are: the Balog–Szemerédi–Gowers theorem for difference sets in an arbitrary abelian group, with explicit constants; Dumitrescu's bound (11n²−18n)/12 on the number of isosceles triangles in a planar set in convex position, in the case where at least three points lie on the minimum enclosing circle; the inequality V−E+F ≤ 2 for connected combinatorial maps and the planar edge bounds that follow from Euler's formula; a finite intersection bound of Bézout type for real plane curves; the elementary layer of the Elekes–Sharir and Guth–Katz approach to distinct distances; and a theorem on generic planar projections that minimize the bisector energy of Lund, Sheffer and de Zeeuw. We also give a formal proof that the Pach–de Zeeuw theorem on distinct distances on a plane curve, for an irreducible curve that is not a line or a circle, follows from three incidence statements of their paper, which we state but do not prove. For each result we give the statement that Lean checks, its source, and the points where the two differ. We list the parts of the library that are incomplete. No new bound on a problem in discrete geometry is claimed.",
+    "access_right": "open",
+    "license": "apache-2.0",
+    "language": "eng",
+    "keywords": [
+      "Lean 4",
+      "Mathlib",
+      "formal verification",
+      "Balog–Szemerédi–Gowers theorem",
+      "distinct distances",
+      "isosceles triangles",
+      "combinatorial maps",
+      "bisector energy"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/mysticflounder/lean-formalizations",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  }
+}
