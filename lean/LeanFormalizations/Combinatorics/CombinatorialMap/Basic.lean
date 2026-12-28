@@ -9,10 +9,10 @@ VENDORED (with local additions -- see below) from mathlib4 PR #16074
 2b154fb93c498d33df78f9a0429da9356848e6d7, copied into this project 2026-05-25.
 The copyright header above covers that vendored material.
 
-STATUS OF THE UPSTREAM PR: #16074 was opened 2024-08-22 and, as of 2026-08-31, is
-still OPEN and UNMERGED. This is therefore a copy of PROPOSED mathlib code, not of
-accepted mathlib code. It may still change or be rejected upstream. That is also the
-reason it is vendored: because the PR is unmerged, these definitions are in no
+STATUS OF THE UPSTREAM PR: #16074 was opened 2024-08-22 and CLOSED UNMERGED on
+2026-09-24. This is therefore a copy of PROPOSED mathlib code, not of accepted
+mathlib code. That is also the reason it is vendored: because the PR was not merged,
+these definitions are in no
 released mathlib, including the v4.33.1 this project pins.
 
 THIS FILE IS NOT A PURE COPY. Five theorems below were written for this project
@@ -27,7 +27,7 @@ None of the five is in the comparator gate; the gated combinatorial-map results 
 stated over the vendored definitions (eulerCharacteristic, IsPlanar, dual), which are
 upstream.
 
-REMOVE when the project bumps to a mathlib that includes #16074 (or its successor)
+REMOVE when the project bumps to a mathlib that includes a successor of #16074
 and switch imports to the upstream module. At that point the five local theorems
 above must be MOVED to a project module rather than deleted with the rest of the file.
 -/

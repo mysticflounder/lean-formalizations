@@ -221,8 +221,9 @@ nine configurations:
   FLT-staging by-product). They are restate-able in mathlib (they are mathlib-typed)
   but are left out as plumbing rather than headline results.
 
-Separately, the repository has 8 open `sorry` declarations, all in the open
-Pach–Sharir / Szemerédi–Trotter incidence route. None of them is a headline
+Separately, the repository has 9 open `sorry` declarations: seven in the open
+Pach–Sharir / Szemerédi–Trotter incidence route, and two in
+`Geometry/Euclidean/CayleyDesignEmptiness.lean`. None of them is a headline
 claim, and none appears in any group's `config.json` or `axiom-audit.lean`.
 
 This boundary is deliberate and honest: the nine configurations cover the

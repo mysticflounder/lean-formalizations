@@ -74,9 +74,9 @@ status:
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   axioms_note: >
     #print axioms closure of both gated results is a subset of
-    {propext, Classical.choice, Quot.sound}. The repository's 8 open `sorry`
-    declarations are all in the separate Pach–Sharir / Szemerédi–Trotter incidence
-    route; none of them is in this formalization or reachable from it.
+    {propext, Classical.choice, Quot.sound}. The repository's 9 open `sorry`
+    declarations are in the separate Pach–Sharir / Szemerédi–Trotter incidence
+    route (7) and in CayleyDesignEmptiness.lean (2); none of them is in this formalization or reachable from it.
   theorems:
     - "Headline.threeAPFree_of_forall_not_collinear"
     - "Headline.unitPairIndexFinset_card_le_mul_of_forward_neighbor_card_le"

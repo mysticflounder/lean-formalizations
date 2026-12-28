@@ -61,10 +61,11 @@ status:
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   axioms_note: >
     #print axioms closure of each of the 7 gated results is a subset of
-    {propext, Classical.choice, Quot.sound}. The repository's 8 open `sorry`
-    declarations sit in a different part of the Pach–de Zeeuw tree — the
+    {propext, Classical.choice, Quot.sound}. Of the repository's 9 open `sorry`
+    declarations, seven sit in a different part of the Pach–de Zeeuw tree — the
     crossing-lemma / Pach–Sharir / Szemerédi–Trotter sub-program
     (PachDeZeeuw/CrossingLemma/*, PachSharir/SzemerediTrotter, ComponentSplit) — and
+    two in Geometry/Euclidean/CayleyDesignEmptiness.lean;
     none of them is in this formalization or reachable from it.
   theorems:
     - "Headline.ncard_coeff_roots_le_totalDegree"
@@ -165,7 +166,7 @@ fidelity:
     Coverage, not statement: this entry is the algebraic prerequisite layer of
     arXiv:1308.0177, not its distinct-distances theorem. The incidence half of the
     program is unfinished elsewhere in the repository — the crossing-lemma and
-    Pach–Sharir / Szemerédi–Trotter modules hold all 8 of the repository's open
+    Pach–Sharir / Szemerédi–Trotter modules hold 7 of the repository's 9 open
     `sorry` declarations, and the Milnor–Thom / Oleĭnik–Petrovskiĭ component-count
     material is a stated statement-surface only. Neither is in this entry. The Bézout
     predicates used by the gated statements are inlined into the mathlib-only

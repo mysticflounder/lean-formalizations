@@ -43,8 +43,9 @@ ingredients are not ours, and are credited here:
   canonical statement Solymosi-Tao, "An incidence theorem in higher dimensions",
   DCG 48 (2012), Sec. 5.1 (arXiv:1103.2926); also used in Pach-de Zeeuw.
 * Bisector energy itself: Lund-Sheffer-de Zeeuw, "Bisector energy and few
-  distinct distances", DCG 56 (2016), arXiv:1411.6868 -- they use it for upper
-  bounds; the minimization direction and the floor 2n(n-1) are ours.
+  distinct distances", DCG 56 (2016), arXiv:1411.6868. The value 2n(n-1) for
+  sets with distinct bisectors, and the count that proves it, are also theirs:
+  SoCG 2015 version (LIPIcs 34), footnote 1 on p. 538.
 * Decomposing congruent point-pair quadruples by isometry type (translation /
   half-turn / proper rotation), behind `rotationEnergy`: the Elekes-Sharir
   (2011) / Guth-Katz (2015) framework; the "rotation channel = 0 for the image"

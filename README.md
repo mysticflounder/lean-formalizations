@@ -19,9 +19,11 @@ Built against **Lean / mathlib v4.33.1** (see `lean-toolchain`, `lakefile.toml`)
 - **No trust shortcuts:** the source defines **no custom `axiom`** and uses **no
   `native_decide`, `unsafe`, `@[extern]`, or `@[implemented_by]`** anywhere -- so
   every `✅` theorem is closed under the Lean kernel alone.
-- **Honest `sorry`s:** every live `sorry` is confined to the `🟡` deferred
-  crossing-lemma / Pach–Sharir sub-program (`PachDeZeeuw/CrossingLemma/*`,
-  `PachSharir/SzemerediTrotter`, `ComponentSplit`) -- these are **off the
+- **Honest `sorry`s:** the 9 live `sorry` declarations are confined to `🟡`
+  modules. Seven are in the deferred crossing-lemma / Pach–Sharir sub-program
+  (`PachDeZeeuw/CrossingLemma/*`, `PachSharir/SzemerediTrotter`,
+  `ComponentSplit`), and two are in
+  `Geometry/Euclidean/CayleyDesignEmptiness.lean`. All are **off the
   distinct-distances release path**. **No `✅ VERIFIED` module contains a `sorry`**,
   and the Pach–de Zeeuw **Theorem 1.1 reduction**
   (`IncidenceAssembly/SectionThreeAssembly`) is itself `sorry`-free and axiom-clean,
@@ -53,7 +55,7 @@ no domain-specific hypothesis, are re-extracted here mathlib-only.
 
 | Result | What it asserts |
 |---|---|
-| [`Finset.balog_szemeredi_gowers_asymmetric`](lean/LeanFormalizations/Combinatorics/Additive/BalogSzemerediGowers.lean#L2425) | Balog–Szemerédi–Gowers, two-set (equal-cardinality) form over `Finset.addEnergy` in an arbitrary `AddCommGroup`: if two finite sets have additive energy that is a positive proportion of the trivial maximum, there exist large subsets A′ ⊆ A, B′ ⊆ B whose sumset A′ + B′ is small. |
+| [`Finset.balog_szemeredi_gowers_asymmetric`](lean/LeanFormalizations/Combinatorics/Additive/BalogSzemerediGowers.lean#L2425) | Balog–Szemerédi–Gowers, two-set (equal-cardinality) form over `Finset.addEnergy` in an arbitrary `AddCommGroup`: if two finite sets have additive energy that is a positive proportion of the trivial maximum, there exist large subsets A′ ⊆ A, B′ ⊆ B whose difference set A′ − B′ is small. |
 | [`Finset.balog_szemeredi_gowers_symmetric`](lean/LeanFormalizations/Combinatorics/Additive/BalogSzemerediGowers.lean#L2646) | The single-set form: a set with large additive energy has a large subset of small doubling. |
 | [`Finset.balog_szemeredi_gowers_asymmetric_explicit`](lean/LeanFormalizations/Combinatorics/Additive/BalogSzemerediGowers.lean#L2710) | The asymmetric form with explicit polynomial-in-`η` constants (effective bounds in place of `∃`-quantified ones). |
 | [`threeAPFree_of_forall_not_collinear`](lean/LeanFormalizations/Combinatorics/Additive/ThreeAPFreeOfNoThreeCollinear.lean#L24) | In a real vector space, no three collinear points ⟹ `ThreeAPFree`: since `a + c = 2b` makes `b` the midpoint of `a` and `c`, a no-three-collinear set carries no nontrivial 3-term AP. The geometric source of `ThreeAPFree` hypotheses for additive-energy arguments. |
@@ -332,8 +334,9 @@ A ported copy of the Pach–de Zeeuw "distinct distances on algebraic curves"
 program (the formalization that motivated the standalone modules above). It
 **compiles** but is **not finished**: the work-in-progress modules carry `sorry`
 or consume unproven statement-surfaces, and the reduction theorems are honestly
-stated as *conditional* results (`theorem … (h : SomeStatement) : …`). Live
-`sorry`s currently live only in the modules listed here.
+stated as *conditional* results (`theorem … (h : SomeStatement) : …`). Within
+this program, live `sorry`s are only in the modules listed here. The other two
+in the repository are in the Cayley-design module described below.
 
 **Pach–de Zeeuw Theorem 1.1 (distinct distances on an irreducible algebraic
 curve) is closed on the §3 incidence path**, conditional on three named §3
@@ -598,8 +601,8 @@ identifiers that could not be confirmed directly are noted rather than guessed.
   distances." *Discrete Comput. Geom.* **56** (2016), no. 2, 337–356.
   DOI: 10.1007/s00454-016-9783-5. arXiv:1411.6868; SoCG 2015,
   DOI: 10.4230/LIPIcs.SOCG.2015.537. (Source of the bisector-energy notion the
-  Near Enemy Theorem *minimizes*; they use it for upper bounds, the minimization
-  direction is ours.)
+  Near Enemy Theorem *minimizes*. The SoCG version, footnote 1 on p. 538, also
+  states the exact value `2n(n − 1)` for sets with distinct bisectors.)
 - Erdős, P., Füredi, Z., Pach, J., and Ruzsa, I.Z. "The grid revisited."
   *Discrete Math.* **111** (1993), no. 1–3, 189–196.
   DOI: 10.1016/0012-365X(93)90155-M. (Source of the "near enemy"
@@ -667,7 +670,7 @@ yet in the pinned Mathlib version. Both are Apache 2.0.
 
 | File | Upstream source | Original authors |
 | --- | --- | --- |
-| `Combinatorics/CombinatorialMap/Basic.lean` | [mathlib4 PR #16074](https://github.com/leanprover-community/mathlib4/pull/16074), commit `2b154fb` (2026-05-25) | Kyle Miller, Rida Hamadani |
+| `Combinatorics/CombinatorialMap/Basic.lean` | [mathlib4 PR #16074](https://github.com/leanprover-community/mathlib4/pull/16074), commit `2b154fb` (copied 2026-05-25; the PR was closed unmerged on 2026-09-24) | Kyle Miller, Rida Hamadani |
 | `Geometry/Euclidean/PlanarGeneralPosition.lean` | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (`FormalConjecturesForMathlib/Geometry/2d.lean`, `Data/Set/Triplewise.lean`), Apache 2.0 | The Formal Conjectures Authors |
 
 Both files carry the original copyright notices in their headers.

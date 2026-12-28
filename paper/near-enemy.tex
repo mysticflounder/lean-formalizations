@@ -48,8 +48,11 @@ such that the image $T(G)$ is bisector-injective, hence attains the floor
 $\E(T(G))=2n(n-1)$.
 The projected set also has zero rotational energy and its set of distinct
 distances is in bijection with the $\pm$-difference classes of $G$.
-The proof is verified in Lean~4 against standard Mathlib axioms only
-(propext, Classical.choice, Quot.sound).
+The value $2n(n-1)$ for bisector-injective sets is due to Lund, Sheffer, and
+de~Zeeuw.
+The lower bound, the projection theorem, and the fact that bisector-injectivity
+implies equality are verified in Lean~4 against standard Mathlib axioms only
+(propext, Classical.choice, Quot.sound); the converse is proved here on paper.
 \end{abstract}
 
 % ----------------------------------------------------------------
@@ -80,6 +83,8 @@ ordered quadruples to $\E(P)$ by taking both orderings of each pair:
 $(a,b,a,b)$, $(a,b,b,a)$, $(b,a,a,b)$, $(b,a,b,a)$.
 These \emph{trivial quadruples} account for $4\binom{n}{2}=2n(n-1)$ contributions,
 so $\E(P)\ge 2n(n-1)$ for every $P$.
+Lund, Sheffer, and de~Zeeuw give this count, and the value $2n(n-1)$ when
+distinct pairs have distinct bisectors, in \cite[footnote~1]{LSdZ15}.
 A nontrivial contribution arises precisely when two distinct unordered pairs
 share a perpendicular bisector.
 We say $P$ is \emph{bisector-injective} if no such coincidence occurs,
@@ -333,12 +338,15 @@ Apply Corollary~\ref{cor:sphere} to the EFPR lattice points on a sphere.
 \end{proof}
 
 \begin{remark}[Relation to LSdZ]
-Lund, Sheffer, and de~Zeeuw~\cite{LSdZ16} remark in passing that
-$\E(P) = \Omega(n^2)$, but do not extract the constant $2n(n-1)$, state the
-floor, or characterize equality.
-The minimization direction (Lemma~\ref{lem:floor}), the equality condition
-(bisector-injectivity), and the identification of the EFPR projection as
-a minimizer (Corollary~\ref{cor:sphere}) appear to be new.
+The constant $2n(n-1)$, the count that proves it, and the fact that
+bisector-injectivity gives $\E(P)=2n(n-1)$ are in the conference version of the
+paper of Lund, Sheffer, and de~Zeeuw~\cite[footnote~1]{LSdZ15}, who also note
+that $\E(P)=\Omega(n^2)$ for every $P$.
+Erd\H{o}s, F\"{u}redi, Pach, and Ruzsa~\cite{EFPR93} already use one generic
+projection that is injective on their set, has an image in general position,
+and takes equal differences to equal distances.
+In the sources we searched we found no earlier statement of part~(e) of
+Theorem~\ref{thm:main}, or of all six conclusions for one projection.
 \end{remark}
 
 \begin{remark}[Rotation energy]
@@ -353,7 +361,9 @@ at a proper-rotation angle apart contributes to the rotation channel.
 % ----------------------------------------------------------------
 \section{Verification}
 
-All results in this paper are verified in Lean~4 using Mathlib.
+The results in this paper are verified in Lean~4 using Mathlib, with one
+exception: the converse part of Lemma~\ref{lem:floor}, that equality implies
+bisector-injectivity, is proved above but not formalized.
 The Lean source is
 \texttt{NearEnemyTheorem.lean} in the \texttt{NearEnemy} namespace
 of the \texttt{lean-formalizations} repository.
@@ -384,6 +394,12 @@ Discrete Math.\ \textbf{111} (1993), no.\ 1--3, 189--196.
 L.~Guth and N.~H.~Katz,
 \emph{On the Erd\H{o}s distinct distances problem in the plane},
 Ann.\ of Math.\ (2)\ \textbf{181} (2015), no.\ 1, 155--190.
+
+\bibitem{LSdZ15}
+B.~Lund, A.~Sheffer, and F.~de~Zeeuw,
+\emph{Bisector energy and few distinct distances},
+in: 31st International Symposium on Computational Geometry (SoCG 2015),
+LIPIcs \textbf{34} (2015), 537--552.
 
 \bibitem{LSdZ16}
 B.~Lund, A.~Sheffer, and F.~de~Zeeuw,

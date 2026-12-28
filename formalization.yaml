@@ -25,7 +25,7 @@ project:
 # comparator/<Group>/formalization.yaml. A registry submission for one
 # formalization names that group's file and config.json, not this one.
 sources:                                            # [required]
-  - title: "On sets of integers containing no k elements in arithmetic progression / Balog–Szemerédi–Gowers theorem"
+  - title: "A statistical theorem of set addition / A new proof of Szemerédi's theorem for arithmetic progressions of length four (the Balog–Szemerédi–Gowers theorem)"
     authors: ["Antal Balog", "Endre Szemerédi", "W. T. Gowers"]
     id: "Balog–Szemerédi 1994; Gowers 1998 (GAFA 8 (1998) 529–551)"   # core BSG predates arXiv
     type: "article"
@@ -34,11 +34,11 @@ sources:                                            # [required]
     authors: ["Stanisław Mazur", "Stanisław Ulam"]
     id: "Mazur–Ulam 1932 (C. R. Acad. Sci. Paris 194)"
     type: "article"
-  - title: "On distinct distances in the plane (Elekes–Sharir framework)"
+  - title: "Incidences in three dimensions and distinct distances in the plane (the Elekes–Sharir framework)"
     authors: ["György Elekes", "Micha Sharir"]
     id: "arXiv:1005.0982"
     type: "preprint"
-  - title: "Distinct distances on two lines / incidence framework (Pach–de Zeeuw)"
+  - title: "Distinct distances on algebraic curves in the plane"
     authors: ["János Pach", "Frank de Zeeuw"]
     id: "arXiv:1308.0177"
     type: "preprint"
@@ -59,20 +59,21 @@ status:
   scope: >
     Collection of discrete-geometry and additive-combinatorics formalizations,
     mathlib-only dependencies (no project axioms; no native_decide in the verified
-    core). 63 headline theorems are audited axiom-clean by scripts/axiom-check.lean.
+    core). 65 headline declarations are audited axiom-clean by scripts/axiom-check.lean.
     53 of those — including the full combinatorial-map planar edge-bound surface,
     unbundled to permutations of a finite dart set — are packaged for the
     leanprover/comparator gate (see comparator/). The only headline results left out
     are the GL₂ unipotent helper identities (mathlib-typed but auxiliary FLT-staging
     plumbing), audited in-repo (see comparator/README.md "audit boundary"). One
     incidence route (Pach–Sharir /
-    Szemerédi–Trotter assembly) is still open.
-  sorry_count: 8                # build-reported `declaration uses sorry`, all in the open Pach–Sharir route
-  sorry_in_definitions: 0       # all 8 are proof-level (in theorems), none in definitions
+    Szemerédi–Trotter assembly) is still open, and so is the Cayley-design
+    emptiness theorem.
+  sorry_count: 9                # build-reported `declaration uses sorry`: 7 in the open Pach–Sharir route, 2 in CayleyDesignEmptiness
+  sorry_in_definitions: 0       # all 9 are proof-level (in theorems), none in definitions
   axioms: ["propext", "Classical.choice", "Quot.sound"]   # axiom closure of every headline/comparator result
   axioms_note: >
-    The 8 open declarations in the Pach–Sharir / Szemerédi–Trotter route additionally
-    depend on `sorryAx`. None of them is a headline claim, is named in
+    The 9 open declarations (7 in the Pach–Sharir / Szemerédi–Trotter route, 2 in
+    Geometry/Euclidean/CayleyDesignEmptiness.lean) additionally depend on `sorryAx`. None of them is a headline claim, is named in
     scripts/axiom-check.lean, or appears in any group's config.json `theorem_names`.
   main_results:
   - declaration: "53 mathlib-only headline claims, partitioned across nine comparator groups"
@@ -98,7 +99,7 @@ status:
     comparator_config: "comparator/ConvexSlicing/config.json"    # gated as Headline.iCount_le_of_convexIndep_circumscribed: iCount and ConvexIndep are inlined and the minimum enclosing circle is unbundled
     literature_dependencies: ["Dumitrescu, Discrete Comput. Geom. 36 (2006) 503–509, eq. (5)"]
   full_audit_note: >
-    The complete list of 63 axiom-clean headline theorems and the gate that asserts
+    The complete list of 65 axiom-clean headline declarations and the gate that asserts
     their closure is scripts/axiom-check.lean (run by scripts/check-axioms.sh).
 
 # how it was produced. Extra per-entry fields are allowed.
@@ -162,7 +163,7 @@ fidelity:
     dart set. The only audited headline results left out are the GL₂ unipotent helper
     identities — mathlib-typed but auxiliary FLT-staging plumbing — audited by reading
     the repo plus scripts/axiom-check.lean; see comparator/README.md.
-    The Pach–Sharir / Szemerédi–Trotter incidence route remains open (8 sorries) and
+    The Pach–Sharir / Szemerédi–Trotter incidence route remains open (7 sorries) and
     underlies no headline claim.
 
 # review status
@@ -170,7 +171,7 @@ review:
   status: "self-assessed"                            # [required] axiom-clean gate + comparator statement-identity check; no external peer review yet
   reviewers: []
   notes: >
-    Self-audit: scripts/check-axioms.sh asserts the 63 headline theorems are axiom-clean;
+    Self-audit: scripts/check-axioms.sh asserts the 65 headline declarations are axiom-clean;
     comparator/axiom-audit.lean prints the #print axioms closure for the 53 mathlib-only
     headline claims. The authoritative external check is a leanprover/comparator run that
     verifies statement identity (Challenge ≡ Solution, shared Headline namespace) and axiom
