@@ -32,8 +32,9 @@ purpose of the paper is to say exactly what has been formalized, so that a
 reader can use or cite a result without reading the Lean source.
 
 The library has 166 Lean files and about 89,000 lines. Its only dependency
-is Mathlib. The descriptions refer to commit `db02244`, with Lean and
-Mathlib at version 4.33.1.
+is Mathlib. The descriptions refer to commit
+`cad5f52ddf961fabdf9f6e7a59e618ba97bda4cf`, with Lean and Mathlib at
+version 4.33.1.
 
 Each result has one of three statuses.
 
