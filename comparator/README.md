@@ -64,13 +64,14 @@ The authoritative check is the real
 re-exports both modules through `lean4export`, checks statement identity and
 axiom compliance, then re-runs **both** the `nanoda` kernel and the Lean default
 kernel, ending in `Your solution is okay!`. It is wired in CI; to run it locally
-(validated on Lean v4.30.0):
+(validated on Lean v4.33.1 with comparator v4.33.0):
 
 ```bash
-# Build the comparator at the tag matching this repo's lean-toolchain, so its
-# bundled lean4export is built against the SAME Lean as the project.
-TC="$(cut -d: -f2 lean-toolchain)"           # e.g. v4.33.1
-git clone --branch "$TC" https://github.com/leanprover/comparator /tmp/cmp
+# Build the comparator with this repo's lean-toolchain, so its bundled
+# lean4export is built against the SAME Lean as the project. Upstream does not
+# tag every Lean patch release; v4.33.0 is the tag to use for Lean v4.33.1.
+git clone --branch v4.33.0 https://github.com/leanprover/comparator /tmp/cmp
+cp lean-toolchain /tmp/cmp/lean-toolchain
 ( cd /tmp/cmp && lake build && lake build lean4export )   # comparator + matched lean4export
 
 # From this repo, with the group already built (./lake-build.sh Bsg):

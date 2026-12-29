@@ -24,6 +24,10 @@ most `n * k` (linear in the number of points).
 * `SimpleConvexPolygon.*` — the same bounds re-expressed for the concrete
   `SimpleConvexPolygon` model, indexing by the listed vertex order.
 
+**Metric.** Points have type `ℝ × ℝ`, on which mathlib's `dist` is the maximum
+metric `max |x₁ - x₂| |y₁ - y₂|`, not the Euclidean distance. "Unit distance"
+throughout this file therefore means distance `1` in the maximum metric.
+
 This is a standard combinatorial-geometry counting argument, not new
 mathematics.
 -/

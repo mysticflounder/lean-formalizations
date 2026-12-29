@@ -18,12 +18,13 @@ name: comparator
 #                 default-kernel re-check, ending in "Your solution is okay!".
 #                 The tools are built once and the job then loops the 9 configs,
 #                 so a failure in one group does not hide the other groups. The
-#                 comparator is checked out at the TAG matching this repo's
-#                 lean-toolchain, so its bundled lean4export is built against the
-#                 same Lean as the project (this resolves the earlier
-#                 toolchain-pairing concern). The pairing + default-kernel leg
-#                 are validated locally (macOS, fake-landrun dev shim); the
-#                 real-landrun + nanoda legs run here on Linux.
+#                 comparator is checked out at COMPARATOR_TAG and built with this
+#                 repo's lean-toolchain, so its bundled lean4export is built
+#                 against the same Lean as the project. (Upstream does not tag
+#                 every Lean patch release: there is no v4.33.1 tag.) The
+#                 pairing and both kernels are validated locally (macOS,
+#                 fake-landrun dev shim); the real landrun sandbox runs only
+#                 here on Linux.
 
 on:
   push:
@@ -43,6 +44,11 @@ env:
   COMPARATOR_GROUPS: >-
     Bsg Isometry2D SmallCombinatorics ConvexSlicing TreeOrder
     DistinctDistances NearEnemy PachDeZeeuw PlanarMaps
+  # Newest upstream comparator tag for this repo's Lean minor version. Update it
+  # together with lean-toolchain.
+  COMPARATOR_TAG: v4.33.0
+  # nanoda revision that accepted all 9 groups in the local run.
+  NANODA_REV: 05055695879dfebb6628a67da88ceca6cd6b0421
 
 jobs:
   conformance:
@@ -71,9 +77,6 @@ jobs:
   comparator:
     name: leanprover/comparator (nanoda + default kernel)
     runs-on: ubuntu-latest
-    # Tag-pinned to the project's lean-toolchain; the pairing + default-kernel leg
-    # are validated locally. The real-landrun + nanoda legs run here on Linux.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
 
@@ -105,15 +108,16 @@ jobs:
           git clone --depth 1 https://github.com/Zouuup/landrun "$RUNNER_TEMP/landrun"
           ( cd "$RUNNER_TEMP/landrun" && go build -o landrun ./cmd/landrun )
           echo "COMPARATOR_LANDRUN=$RUNNER_TEMP/landrun/landrun" >> "$GITHUB_ENV"
-          # comparator AT THE TAG matching this repo's lean-toolchain, so its
-          # bundled lean4export builds against the SAME Lean as the project.
-          TC="$(cut -d: -f2 lean-toolchain)"
-          git clone --branch "$TC" https://github.com/leanprover/comparator "$RUNNER_TEMP/cmp"
+          # comparator at COMPARATOR_TAG, built with this repo's lean-toolchain, so
+          # its bundled lean4export builds against the SAME Lean as the project.
+          git clone --branch "$COMPARATOR_TAG" https://github.com/leanprover/comparator "$RUNNER_TEMP/cmp"
+          cp lean-toolchain "$RUNNER_TEMP/cmp/lean-toolchain"
           ( cd "$RUNNER_TEMP/cmp" && lake build && lake build lean4export )
           echo "COMPARATOR_BIN=$RUNNER_TEMP/cmp/.lake/build/bin/comparator" >> "$GITHUB_ENV"
           echo "COMPARATOR_LEAN4EXPORT=$RUNNER_TEMP/cmp/.lake/packages/lean4export/.lake/build/bin/lean4export" >> "$GITHUB_ENV"
           # nanoda kernel (optional second kernel; config enable_nanoda = true).
-          git clone --depth 1 https://github.com/ammkrn/nanoda_lib "$RUNNER_TEMP/nanoda"
+          git clone https://github.com/ammkrn/nanoda_lib "$RUNNER_TEMP/nanoda"
+          git -C "$RUNNER_TEMP/nanoda" checkout "$NANODA_REV"
           ( cd "$RUNNER_TEMP/nanoda" && cargo build --release )
           echo "COMPARATOR_NANODA=$RUNNER_TEMP/nanoda/target/release/nanoda_bin" >> "$GITHUB_ENV"
 

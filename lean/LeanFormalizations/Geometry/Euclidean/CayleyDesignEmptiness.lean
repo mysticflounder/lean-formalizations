@@ -18,11 +18,9 @@ imposed.
 
 **Theorem.** For every odd `n ≥ 7`, this system has no solution over `ℂ`.
 
-This is a formalization of the result recorded in the `erdos-98` project at
-`docs/problem-98-klow-odd-cayley-emptiness-2026-06-25.md` (2026-06-25,
-PROVEN and adversarially audited there). It is an isolated algebraic fact
-about one labelling family; see that document for why it does not by itself
-resolve any distinct-distances problem.
+The formalization is partial: two declarations below still contain `sorry`.
+The theorem is an isolated algebraic fact about one labelling family. It does
+not by itself resolve any distinct-distances problem.
 
 ## Proof architecture
 

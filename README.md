@@ -7,6 +7,12 @@ ideally as mathlib contributions. Everything builds against **mathlib only**
 
 Built against **Lean / mathlib v4.33.1** (see `lean-toolchain`, `lakefile.toml`).
 
+**Paper:** A. McKenna, *Formalizations in discrete geometry and additive
+combinatorics in Lean 4*, Zenodo, 2026,
+[doi:10.5281/zenodo.25703298](https://doi.org/10.5281/zenodo.25703298) (this DOI
+resolves to the latest version). The source is
+[`paper/lean-formalizations.md`](paper/lean-formalizations.md).
+
 ## Verification status (2026-09-11)
 
 - **Build:** green -- `./lake-build.sh` completes all **8871 jobs** (locally verified
@@ -55,9 +61,9 @@ no domain-specific hypothesis, are re-extracted here mathlib-only.
 
 | Result | What it asserts |
 |---|---|
-| [`Finset.balog_szemeredi_gowers_asymmetric`](lean/LeanFormalizations/Combinatorics/Additive/BalogSzemerediGowers.lean#L2425) | Balog–Szemerédi–Gowers, two-set (equal-cardinality) form over `Finset.addEnergy` in an arbitrary `AddCommGroup`: if two finite sets have additive energy that is a positive proportion of the trivial maximum, there exist large subsets A′ ⊆ A, B′ ⊆ B whose difference set A′ − B′ is small. |
-| [`Finset.balog_szemeredi_gowers_symmetric`](lean/LeanFormalizations/Combinatorics/Additive/BalogSzemerediGowers.lean#L2646) | The single-set form: a set with large additive energy has a large subset of small doubling. |
-| [`Finset.balog_szemeredi_gowers_asymmetric_explicit`](lean/LeanFormalizations/Combinatorics/Additive/BalogSzemerediGowers.lean#L2710) | The asymmetric form with explicit polynomial-in-`η` constants (effective bounds in place of `∃`-quantified ones). |
+| [`Finset.balog_szemeredi_gowers_asymmetric`](lean/LeanFormalizations/Combinatorics/Additive/BalogSzemerediGowers.lean#L2441) | Balog–Szemerédi–Gowers, two-set (equal-cardinality) form over `Finset.addEnergy` in an arbitrary `AddCommGroup`: if two finite sets have additive energy that is a positive proportion of the trivial maximum, there exist large subsets A′ ⊆ A, B′ ⊆ B whose difference set A′ − B′ is small. |
+| [`Finset.balog_szemeredi_gowers_symmetric`](lean/LeanFormalizations/Combinatorics/Additive/BalogSzemerediGowers.lean#L2663) | The single-set form: a set with large additive energy has a large subset of small doubling. |
+| [`Finset.balog_szemeredi_gowers_asymmetric_explicit`](lean/LeanFormalizations/Combinatorics/Additive/BalogSzemerediGowers.lean#L2727) | The asymmetric form with explicit polynomial-in-`η` constants (effective bounds in place of `∃`-quantified ones). |
 | [`threeAPFree_of_forall_not_collinear`](lean/LeanFormalizations/Combinatorics/Additive/ThreeAPFreeOfNoThreeCollinear.lean#L24) | In a real vector space, no three collinear points ⟹ `ThreeAPFree`: since `a + c = 2b` makes `b` the midpoint of `a` and `c`, a no-three-collinear set carries no nontrivial 3-term AP. The geometric source of `ThreeAPFree` hypotheses for additive-energy arguments. |
 
 `BSGEnergyToGraph.lean` supplies the supporting energy → popular-sum-graph
@@ -89,8 +95,8 @@ deliberately **not** included.
 
 | Result | What it asserts |
 |---|---|
-| [`iCount_le_of_convexIndep_circumscribed`](lean/LeanFormalizations/Geometry/IsoscelesCounting/CGN/CGN8.lean#L60) | **Dumitrescu 2006, eq. (5).** For a finite planar set `A` that is nonempty, non-collinear, convex-independent (`ConvexIndep`), and has at least three points on its minimum enclosing circle, the isosceles-triangle count satisfies `(iCount A : ℝ) ≤ (11·\|A\|² − 18·\|A\|)/12`. |
-| [`CGN8_circumscribed_iCount_upper_bound`](lean/LeanFormalizations/Geometry/IsoscelesCounting/CGN/CGN8.lean#L778) | Provenance alias preserving the upstream identifier; definitionally the same statement. |
+| [`iCount_le_of_convexIndep_circumscribed`](lean/LeanFormalizations/Geometry/IsoscelesCounting/CGN/CGN8.lean#L64) | **Dumitrescu 2006, eq. (5).** For a finite planar set `A` that is nonempty, non-collinear, convex-independent (`ConvexIndep`), and has at least three points on its minimum enclosing circle, the isosceles-triangle count satisfies `(iCount A : ℝ) ≤ (11·\|A\|² − 18·\|A\|)/12`. |
+| [`CGN8_circumscribed_iCount_upper_bound`](lean/LeanFormalizations/Geometry/IsoscelesCounting/CGN/CGN8.lean#L782) | Provenance alias preserving the upstream identifier; definitionally the same statement. |
 
 ### `lean/LeanFormalizations/Geometry/Euclidean/NearEnemyTheorem.lean` -- Near Enemy Theorem for bisector energy (original result of this project; the bisector-energy notion it minimizes is from Lund–Sheffer–de Zeeuw, [arXiv:1411.6868](https://arxiv.org/abs/1411.6868))
 
@@ -100,7 +106,7 @@ two only share the `Geometry/Euclidean/` directory.
 
 | Result | What it asserts |
 |---|---|
-| [`nearEnemy_noThreeCollinear_exists_bisectorEnergy[...]`](lean/LeanFormalizations/Geometry/Euclidean/NearEnemyTheorem.lean#L3299) | The **Near Enemy Theorem for bisector energy** (namespace `NearEnemy`, ~3500 lines): every finite set in any Euclidean space with no three collinear points admits ONE injective planar projection whose image (a) attains the exact bisector-energy floor 2n(n−1) with absolute minimality, (b) is in full planar general position (no three collinear, no four concyclic), (c) has zero rotational energy ([`rotationEnergy`](lean/LeanFormalizations/Geometry/Euclidean/NearEnemyTheorem.lean#L315), the proper-rotation channel of the congruent-quadruple count), and (d) has its distances in bijection with the upstairs ±difference classes. |
+| [`nearEnemy_noThreeCollinear_exists_bisectorEnergy[...]`](lean/LeanFormalizations/Geometry/Euclidean/NearEnemyTheorem.lean#L3330) | The **Near Enemy Theorem for bisector energy** (namespace `NearEnemy`, ~3500 lines): every finite set in any Euclidean space with no three collinear points admits ONE injective planar projection whose image (a) attains the exact bisector-energy floor 2n(n−1) with absolute minimality, (b) is in full planar general position (no three collinear, no four concyclic), (c) has zero rotational energy ([`rotationEnergy`](lean/LeanFormalizations/Geometry/Euclidean/NearEnemyTheorem.lean#L345), the proper-rotation channel of the congruent-quadruple count), and (d) has its distances in bijection with the upstairs ±difference classes. |
 
 The Near Enemy result also carries a sphere-slice corollary and standalone
 byproducts (a universal zero-rotation-energy projection and an isosceles-free
@@ -128,7 +134,7 @@ package, and the formalization itself:
 | The "near enemy" set -- lattice-sphere slice `{x ∈ [−h,h]^d ∩ ℤ^d : ‖x‖² = R}` projected generically to the plane | Erdős–Füredi–Pach–Ruzsa, "The grid revisited" (1993) |
 | A generic projection keeps points in general position (injective, no 3 collinear, no 4 concyclic in the image) | folklore "generic projection trick"; canonical statement Solymosi–Tao (2012) §5.1; used explicitly in Pach–de Zeeuw, "Distinct distances on algebraic curves" |
 | Bisector energy -- the quantity that is minimized | Lund–Sheffer–de Zeeuw (2015/2016), who introduced it **and stated the exact floor**. SoCG 2015, LIPIcs vol. 34, footnote 1 on p. 538: "Note that if each distinct pair of points of `P` determines a distinct bisector, then `E(P) = 2n(n − 1)`, since quadruples of the form `(a,b,a,b)`, `(a,b,b,a)`, `(b,a,a,b)`, and `(b,a,b,a)`, are counted for every `(a,b) ∈ P²`." That is the constant, the injective case and the counting proof. The footnote is **absent** from the arXiv v1 vendored in `docs/references/`, which is why earlier drafts of this table missed it. Their universal asymptotic floor is §3.4 (SoCG p. 545): "an arbitrary point set has `E(P) = Ω(n²)`". Corrected 2026-09-18 — see [`docs/near-enemy-prior-art-2026-09-18.md`](docs/near-enemy-prior-art-2026-09-18.md) |
-| Decomposing congruent point-pair quadruples by isometry type (translation / half-turn / proper rotation), behind [`rotationEnergy`](lean/LeanFormalizations/Geometry/Euclidean/NearEnemyTheorem.lean#L315) | Elekes–Sharir (2011) / Guth–Katz (2015). The "rotation channel `= 0` for the image" statistic is ours |
+| Decomposing congruent point-pair quadruples by isometry type (translation / half-turn / proper rotation), behind [`rotationEnergy`](lean/LeanFormalizations/Geometry/Euclidean/NearEnemyTheorem.lean#L345) | Elekes–Sharir (2011) / Guth–Katz (2015). The "rotation channel `= 0` for the image" statistic is ours |
 | The distinct-distance bound `n·2^{O(√log n)}` for general position that the sphere-slice corollary ultimately reduces to | Erdős–Füredi–Pach–Ruzsa (1993) -- external arithmetic, **not** formalized and **not** claimed here |
 
 The theorem carries **no new quantitative distinct-distance bound** -- its
@@ -164,12 +170,12 @@ Bézout-type content. It is **fully `sorry`-free** and confirmed axiom-clean.
 
 | Result | What it asserts |
 |---|---|
-| [`resultant_ne_zero_of_fraction_coprime`](lean/LeanFormalizations/PachDeZeeuw/AlgebraicPrelim.lean#L359) | Two univariate polynomials over the coefficient ring that are coprime after mapping to the fraction field have nonzero resultant. |
-| [`resultant_ne_zero_of_isRelPrime_primitive_curry`](lean/LeanFormalizations/PachDeZeeuw/AlgebraicPrelim.lean#L525) | Primitive, relatively-prime curried plane curves (`Curry0 p`, `Curry0 q`) have nonzero resultant. |
-| [`coeffline_nonvertical_pair_intersection_bound`](lean/LeanFormalizations/PachDeZeeuw/AlgebraicPrelim.lean#L896) | Coefficient-line branch of the pair bound: under total-degree bounds d₁, d₂ and a non-divisibility hypothesis, the coefficient-line zero set meets the plane-curve zero set in a finite set of cardinality ≤ d₁·d₂. |
-| [`zeroCurry_nonvertical_pair_intersection_bound`](lean/LeanFormalizations/PachDeZeeuw/AlgebraicPrelim.lean#L1218) | Zero-degree / positive-degree branch: two irreducible, non-associated curves with the stated degree splits meet in a finite set of cardinality ≤ d₁·d₂. |
-| [`fiber_ncard_le_max_totalDegree`](lean/LeanFormalizations/PachDeZeeuw/AlgebraicPrelim.lean#L561) | A common vertical fiber (with at least one specialization nonzero) is finite, of cardinality ≤ max(p.totalDegree, q.totalDegree). |
-| [`ncard_coeff_roots_le_totalDegree`](lean/LeanFormalizations/PachDeZeeuw/AlgebraicPrelim.lean#L794) | The real root set of a nonzero coefficient polynomial has cardinality ≤ its total degree. |
+| [`resultant_ne_zero_of_fraction_coprime`](lean/LeanFormalizations/PachDeZeeuw/AlgebraicPrelim.lean#L357) | Two univariate polynomials over the coefficient ring that are coprime after mapping to the fraction field have nonzero resultant. |
+| [`resultant_ne_zero_of_isRelPrime_primitive_curry`](lean/LeanFormalizations/PachDeZeeuw/AlgebraicPrelim.lean#L521) | Primitive, relatively-prime curried plane curves (`Curry0 p`, `Curry0 q`) have nonzero resultant. |
+| [`coeffline_nonvertical_pair_intersection_bound`](lean/LeanFormalizations/PachDeZeeuw/AlgebraicPrelim.lean#L915) | Coefficient-line branch of the pair bound: under total-degree bounds d₁, d₂ and a non-divisibility hypothesis, the coefficient-line zero set meets the plane-curve zero set in a finite set of cardinality ≤ d₁·d₂. |
+| [`zeroCurry_nonvertical_pair_intersection_bound`](lean/LeanFormalizations/PachDeZeeuw/AlgebraicPrelim.lean#L1241) | Zero-degree / positive-degree branch: two irreducible, non-associated curves with the stated degree splits meet in a finite set of cardinality ≤ d₁·d₂. |
+| [`fiber_ncard_le_max_totalDegree`](lean/LeanFormalizations/PachDeZeeuw/AlgebraicPrelim.lean#L557) | A common vertical fiber (with at least one specialization nonzero) is finite, of cardinality ≤ max(p.totalDegree, q.totalDegree). |
+| [`ncard_coeff_roots_le_totalDegree`](lean/LeanFormalizations/PachDeZeeuw/AlgebraicPrelim.lean#L801) | The real root set of a nonzero coefficient polynomial has cardinality ≤ its total degree. |
 
 > Note: this is the proof machinery that `Bezout.lean` (below) assembles into
 > the headline `theorem bezout`. It uses project-flavored names pending the
@@ -187,9 +193,9 @@ axiom-clean:
 | `Basic.lean` (carrier) | The combinatorial-map carrier: vertex / edge / face permutations, Euler characteristic, planarity. |
 | `DualProperties.lean` -- [`dual_connected_iff`](lean/LeanFormalizations/Combinatorics/CombinatorialMap/DualProperties.lean#L125) / [`connected_dual_iff`](lean/LeanFormalizations/Combinatorics/CombinatorialMap/DualProperties.lean#L135) | Connectedness is preserved under duality: `M.dual` is connected iff `M` is. |
 | `DualProperties.lean` -- [`dual_isPlanar_iff`](lean/LeanFormalizations/Combinatorics/CombinatorialMap/DualProperties.lean#L182) | Euler-form planarity is preserved under duality: `M.dual.IsPlanar` iff `M.IsPlanar`. |
-| `PlanarEdgeBound.lean` -- [`card_edge_le_three_card_vertex_sub_six`](lean/LeanFormalizations/Combinatorics/CombinatorialMap/PlanarEdgeBound.lean#L415) | The simple-graph planar edge bound `e ≤ 3v − 6`, from Euler's formula. |
-| `PlanarEdgeBound.lean` -- [`planar_multigraph_edge_bound`](lean/LeanFormalizations/Combinatorics/CombinatorialMap/PlanarEdgeBound.lean#L473) | Its multiplicity lift: `e ≤ M·(3v − 6)`. |
-| `EulerBound.lean` -- [`CombinatorialMap.eulerCharacteristic_le_two`](lean/LeanFormalizations/Combinatorics/CombinatorialMap/EulerBound.lean#L523) | A connected combinatorial map has Euler characteristic ≤ 2. |
+| `PlanarEdgeBound.lean` -- [`card_edge_le_three_card_vertex_sub_six`](lean/LeanFormalizations/Combinatorics/CombinatorialMap/PlanarEdgeBound.lean#L421) | The simple-graph planar edge bound `e ≤ 3v − 6`, from Euler's formula. |
+| `PlanarEdgeBound.lean` -- [`planar_multigraph_edge_bound`](lean/LeanFormalizations/Combinatorics/CombinatorialMap/PlanarEdgeBound.lean#L479) | Its multiplicity lift: `e ≤ M·(3v − 6)`. |
+| `EulerBound.lean` -- [`CombinatorialMap.eulerCharacteristic_le_two`](lean/LeanFormalizations/Combinatorics/CombinatorialMap/EulerBound.lean#L527) | A connected combinatorial map has Euler characteristic ≤ 2. |
 | `EdgeInsertion.lean` (engine) | The orbit-count engine for edge insertion (`CombinatorialMap.EdgeInsertion.*`). |
 | `VertexGraph.lean` (helpers) | Vertex / face adjacency graphs, connectedness-to-spanning-tree bridges, primal/dual edge selectors for leaf-order enumeration, the von Staudt tree/cotree edge-count bridge, and the two-block edge-order witness. |
 
@@ -201,12 +207,12 @@ plus finite permutation extenders for one-block and two-block edge orders. All
 
 | Result | What it asserts |
 |---|---|
-| [`parentEdgeEquiv`](lean/LeanFormalizations/Combinatorics/SimpleGraph/TreeOrder.lean#L867) | Explicit parent-edge enumeration for the leaf-removal / leaf-insertion order on a finite tree. |
-| [`SimpleGraph.connected_induce_take[...]`](lean/LeanFormalizations/Combinatorics/SimpleGraph/TreeOrder.lean#L638) | Prefix connectedness invariant: each prefix of a leaf-insertion order induces a connected subgraph through its parent edge. |
-| [`SimpleGraph.Connected.apply_eq_of_forall_adj`](lean/LeanFormalizations/Combinatorics/SimpleGraph/TreeOrder.lean#L570) | Connected-graph label transport: a labeling constant across every adjacency is globally constant on a connected graph. |
-| [`SimpleGraph.sym2_ne_getElem_parent[...]`](lean/LeanFormalizations/Combinatorics/SimpleGraph/TreeOrder.lean#L582) | Within a nodup prefix, a vertex's parent edge differs from the indexed prefix edge (supporting lemma). |
-| [`SimpleGraph.reverse_leafOrder_prefix_sym2[...]`](lean/LeanFormalizations/Combinatorics/SimpleGraph/TreeOrder.lean#L618) | Leaf-peeling fact: the next unpeeled prefix contains no copy of the just-peeled leaf-parent edge. |
-| [`SimpleGraph.reverse_leafOrder_prefix_apply_eq[...]`](lean/LeanFormalizations/Combinatorics/SimpleGraph/TreeOrder.lean#L727) | Turns that exclusion into prefix-wide label constancy (used by the reverse cotree component argument). |
+| [`parentEdgeEquiv`](lean/LeanFormalizations/Combinatorics/SimpleGraph/TreeOrder.lean#L875) | Explicit parent-edge enumeration for the leaf-removal / leaf-insertion order on a finite tree. |
+| [`SimpleGraph.connected_induce_take[...]`](lean/LeanFormalizations/Combinatorics/SimpleGraph/TreeOrder.lean#L646) | Prefix connectedness invariant: each prefix of a leaf-insertion order induces a connected subgraph through its parent edge. |
+| [`SimpleGraph.Connected.apply_eq_of_forall_adj`](lean/LeanFormalizations/Combinatorics/SimpleGraph/TreeOrder.lean#L578) | Connected-graph label transport: a labeling constant across every adjacency is globally constant on a connected graph. |
+| [`SimpleGraph.sym2_ne_getElem_parent[...]`](lean/LeanFormalizations/Combinatorics/SimpleGraph/TreeOrder.lean#L590) | Within a nodup prefix, a vertex's parent edge differs from the indexed prefix edge (supporting lemma). |
+| [`SimpleGraph.reverse_leafOrder_prefix_sym2[...]`](lean/LeanFormalizations/Combinatorics/SimpleGraph/TreeOrder.lean#L626) | Leaf-peeling fact: the next unpeeled prefix contains no copy of the just-peeled leaf-parent edge. |
+| [`SimpleGraph.reverse_leafOrder_prefix_apply_eq[...]`](lean/LeanFormalizations/Combinatorics/SimpleGraph/TreeOrder.lean#L735) | Turns that exclusion into prefix-wide label constancy (used by the reverse cotree component argument). |
 
 ### `lean/LeanFormalizations/Geometry/Convex/` -- slicing convex sets, simple convex polygons (Rockafellar 1970; Schneider 2014)
 
@@ -217,20 +223,21 @@ axiom-clean.
 |---|---|
 | `LineSlice.lean` -- [`convex_line_intersection_isPreconnected`](lean/LeanFormalizations/Geometry/Convex/LineSlice.lean#L82) | A line meets a convex set in a preconnected -- hence interval-shaped -- set. |
 | `LineSlice.lean` -- [`lineHomeomorph`](lean/LeanFormalizations/Geometry/Convex/LineSlice.lean#L95) | A line in the plane is homeomorphic to `ℝ` (the transport used to read off order structure). |
-| `LineSlice.lean` -- [`convex_line_slice_ordConnected`](lean/LeanFormalizations/Geometry/Convex/LineSlice.lean#L123) | Transported to `ℝ`, the convex slice is `OrdConnected` (with `_uIcc_subset` / `_between_mem` variants). |
+| `LineSlice.lean` -- [`convex_line_slice_ordConnected`](lean/LeanFormalizations/Geometry/Convex/LineSlice.lean#L127) | Transported to `ℝ`, the convex slice is `OrdConnected` (with `_uIcc_subset` / `_between_mem` variants). |
 | `LineSlice.lean` -- [`strictlyConvex_boundary_no_three_collinear`](lean/LeanFormalizations/Geometry/Convex/LineSlice.lean#L37) | A strictly convex set has no three collinear frontier points. |
-| `SimpleConvexPolygon.lean` -- [`SimpleConvexPolygon.collinear_vertices[...]`](lean/LeanFormalizations/Geometry/Convex/SimpleConvexPolygon.lean#L751) | In a concrete simple-convex-polygon model, three collinear boundary vertices (under an explicit maximal-flat-side hypothesis) occur cyclically consecutively. |
-| `SimpleConvexPolygon.lean` -- [`chord_in_frontier_of_collinear_boundary_triple`](lean/LeanFormalizations/Geometry/Convex/SimpleConvexPolygon.lean#L177) | The planar chord lemma behind it: a collinear boundary triple forces the spanning chord into the frontier. |
+| `SimpleConvexPolygon.lean` -- [`SimpleConvexPolygon.collinear_vertices[...]`](lean/LeanFormalizations/Geometry/Convex/SimpleConvexPolygon.lean#L760) | In a concrete simple-convex-polygon model, three collinear boundary vertices (under an explicit maximal-flat-side hypothesis) occur cyclically consecutively. |
+| `SimpleConvexPolygon.lean` -- [`chord_in_frontier_of_collinear_boundary_triple`](lean/LeanFormalizations/Geometry/Convex/SimpleConvexPolygon.lean#L180) | The planar chord lemma behind it: a collinear boundary triple forces the spanning chord into the frontier. |
 
 ### `lean/LeanFormalizations/Combinatorics/UnitDistance/` -- elimination-order counting (Brass–Moser–Pach 2005)
 
 `Counting.lean` formalizes the classical degeneracy argument for unit distances.
+Distances there are in the maximum metric on `ℝ × ℝ`, not the Euclidean metric.
 Axiom-clean.
 
 | Result | What it asserts |
 |---|---|
-| [`unitPairIndexFinset_card_le_mul[...]`](lean/LeanFormalizations/Combinatorics/UnitDistance/Counting.lean#L93) | A forward-neighbor bound `k` in some index order forces at most `n · k` unordered unit-distance pairs. |
-| [`UnitDistanceEliminationOrder.unitPairIndexFinset[...]`](lean/LeanFormalizations/Combinatorics/UnitDistance/Counting.lean#L107) | The same bound packaged over a `UnitDistanceEliminationOrder`, with a [`SimpleConvexPolygon`](lean/LeanFormalizations/Geometry/Convex/SimpleConvexPolygon.lean#L66)-indexed restatement. |
+| [`unitPairIndexFinset_card_le_mul[...]`](lean/LeanFormalizations/Combinatorics/UnitDistance/Counting.lean#L97) | A forward-neighbor bound `k` in some index order forces at most `n · k` unordered unit-distance pairs. |
+| [`UnitDistanceEliminationOrder.unitPairIndexFinset[...]`](lean/LeanFormalizations/Combinatorics/UnitDistance/Counting.lean#L111) | The same bound packaged over a `UnitDistanceEliminationOrder`, with a [`SimpleConvexPolygon`](lean/LeanFormalizations/Geometry/Convex/SimpleConvexPolygon.lean#L69)-indexed restatement. |
 
 ### `lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/` -- diagonal, 2×2 unipotent, generic matrix identities (no external source -- FLT-staging by-product)
 
@@ -243,8 +250,8 @@ Wang.)
 | Result | What it asserts |
 |---|---|
 | `Defs.lean` -- [`Matrix.GeneralLinearGroup.diagonal`](lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean#L27) | The invertible diagonal matrix attached to a vector of units. |
-| `Defs.lean` -- [`Matrix.GeneralLinearGroup.GL2.unipotent`](lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean#L35) | The `2 × 2` unipotent `!![1, t; 0, 1]` as a general-linear element. |
-| `Defs.lean` -- [`unipotent_def`](lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean#L44) / [`unipotent_inv`](lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean#L48) / [`unipotent_mul`](lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean#L52) | Its defining equation, its inverse, and the additive composition law (`unipotent t · unipotent s = unipotent (t + s)`). |
+| `Defs.lean` -- [`Matrix.GeneralLinearGroup.GL2.unipotent`](lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean#L36) | The `2 × 2` unipotent `!![1, t; 0, 1]` as a general-linear element. |
+| `Defs.lean` -- [`unipotent_def`](lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean#L45) / [`unipotent_inv`](lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean#L49) / [`unipotent_mul`](lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean#L53) | Its defining equation, its inverse, and the additive composition law (`unipotent t · unipotent s = unipotent (t + s)`). |
 | `Hecke.lean` -- [`upper_unipotent_mul_matrix`](lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/Hecke.lean#L27) / [`swap_mul_matrix`](lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/Hecke.lean#L36) | The upper-unipotent and swap row operations on a `2 × 2` matrix (pure `CommRing` identities). |
 | `Hecke.lean` -- [`unipotent_det_eq_one`](lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/Hecke.lean#L43) / [`swap_det_eq_neg_one`](lean/LeanFormalizations/LinearAlgebra/Matrix/GeneralLinearGroup/Hecke.lean#L50) | Determinants of the unipotent (= 1) and swap (= −1) general-linear elements. |
 
@@ -260,14 +267,14 @@ an explicit `Prop` hypothesis, never as an axiom or `sorry`.
 
 | Result | What it asserts |
 |---|---|
-| `CauchyEnergy` -- [`energy_lower_bound_of_few_distances`](lean/LeanFormalizations/ElekesSharirGuthKatz/CauchyEnergy.lean#L20) | Cauchy–Schwarz bridge: `(n(n−1))² ≤ NumDistancesOrdered · DistanceEnergy` -- the geometric content of "few distances ⟹ cubic energy". |
+| `CauchyEnergy` -- [`energy_lower_bound_of_few_distances`](lean/LeanFormalizations/ElekesSharirGuthKatz/CauchyEnergy.lean#L28) | Cauchy–Schwarz bridge: `(n(n−1))² ≤ NumDistancesOrdered · DistanceEnergy` -- the geometric content of "few distances ⟹ cubic energy". |
 | `EnergyCeiling` -- [`orderedMultiplicity_le_three_mul`](lean/LeanFormalizations/ElekesSharirGuthKatz/EnergyCeiling.lean#L62) | (E1) under no-four-cocircular, each ordered multiplicity `m_r ≤ 3n`. |
 | `EnergyCeiling` -- [`distanceEnergy_le_three_mul_cube`](lean/LeanFormalizations/ElekesSharirGuthKatz/EnergyCeiling.lean#L121) | (E2) `E ≤ 3n³`, removing the Guth–Katz `log` factor elementarily. |
 | `EnergyCeiling` -- [`numDistances_ge_of_ceiling`](lean/LeanFormalizations/ElekesSharirGuthKatz/EnergyCeiling.lean#L160) | Capstone: the trivial distinct-distance bound `D = Ω(n)`. |
-| `Decomposition` -- [`elekes_sharir_guth_katz_decomposition`](lean/LeanFormalizations/ElekesSharirGuthKatz/Decomposition.lean#L98) | Every injective general-position configuration admits a rich direct-isometry family. |
-| `BridgeIdentity` + `RichnessLevels` -- [`distanceEnergy_eq_sum_energyAtLevel`](lean/LeanFormalizations/ElekesSharirGuthKatz/BridgeIdentity.lean#L927) | The dyadic energy partition: total distance energy is the sum of its per-level (richness-band) contributions. |
-| `FiniteMinimum` + `Parabola` -- [`all_configs_lower_bound_to_hIndexed_lower_bound`](lean/LeanFormalizations/ElekesSharirGuthKatz/FiniteMinimum.lean#L41) | Transfers an all-configurations lower bound to the h-indexed lower bound. |
-| `FiniteMinimum` + `Parabola` -- [`gp_config_nonempty`](lean/LeanFormalizations/ElekesSharirGuthKatz/FiniteMinimum.lean#L28) | The parabola / moment-curve witness that general-position configurations exist for every `n`. |
+| `Decomposition` -- [`elekes_sharir_guth_katz_decomposition`](lean/LeanFormalizations/ElekesSharirGuthKatz/Decomposition.lean#L107) | Every injective general-position configuration admits a rich direct-isometry family. |
+| `BridgeIdentity` + `RichnessLevels` -- [`distanceEnergy_eq_sum_energyAtLevel`](lean/LeanFormalizations/ElekesSharirGuthKatz/BridgeIdentity.lean#L924) | The dyadic energy partition: total distance energy is the sum of its per-level (richness-band) contributions. |
+| `FiniteMinimum` + `Parabola` -- [`all_configs_lower_bound_to_hIndexed_lower_bound`](lean/LeanFormalizations/ElekesSharirGuthKatz/FiniteMinimum.lean#L45) | Transfers an all-configurations lower bound to the h-indexed lower bound. |
+| `FiniteMinimum` + `Parabola` -- [`gp_config_nonempty`](lean/LeanFormalizations/ElekesSharirGuthKatz/FiniteMinimum.lean#L30) | The parabola / moment-curve witness that general-position configurations exist for every `n`. |
 
 ### Reproduce the verification
 
@@ -355,7 +362,7 @@ this release path**. The multigraph crossing lemma and the ℝ⁴→ℝ² planar
 deferred.
 
 **Scope.** The closed statement assumes the curve is **irreducible**
-([`IsIrreducibleCurve`](lean/LeanFormalizations/PachDeZeeuw/Theorem11.lean#L26)). The
+([`IsIrreducibleCurve`](lean/LeanFormalizations/PachDeZeeuw/CurveInterface.lean#L51)). The
 paper's Theorem 1.1 (`thm:onecurve`) covers any degree-`d` curve with no line or
 circle component, including reducible ones; extending to that general case is the
 general→irreducible component reduction (`ComponentSplit.lean`, three `sorry`'d
@@ -374,13 +381,13 @@ irreducible-curve case.
   (`ResidualMapProperties.lean`, `PolygonalArc.lean`, `PLCollarSeparation.lean`,
   `PlaneArcSeparation.lean`, etc.). The full crossing lemma still bottoms out in
   a labelled conjectured geometric residual,
-  [`exists_twoSidedPartition_of_arc`](lean/LeanFormalizations/PachDeZeeuw/CrossingLemma/PlaneArcSeparation.lean#L377)
+  [`exists_twoSidedPartition_of_arc`](lean/LeanFormalizations/PachDeZeeuw/CrossingLemma/PlaneArcSeparation.lean#L382)
   (`sorry`); a large tree-cotree residual-map bridge and a PL collar
   side-classification layer are built around it (many sorry-free supporting
   lemmas), with the remaining open work being the residual-map identification of
   each later splice-corner with the corresponding cotree-dart side label. The
   amplification path
-  [`vertexSubsetAveraging_bound`](lean/LeanFormalizations/PachDeZeeuw/CrossingLemma/CrossingLemmaAmplification.lean#L1604)
+  [`vertexSubsetAveraging_bound`](lean/LeanFormalizations/PachDeZeeuw/CrossingLemma/CrossingLemmaAmplification.lean#L1679)
   (`sorry`) is a documented dead-end, not used downstream. See `ROUTE_C_PLAN.md`
   for the geometric-residual plan and `docs/AUDIT_MATRIX.md` for the lemma-level
   status.
@@ -434,8 +441,8 @@ A partly-verified by-product also lives in this program:
   component meet in a **finite** set whose size is bounded by an explicit
   constant in the degrees (`(d₁ + d₂ + 1) ^ 8`). This is the resultant-based
   assembly built on `AlgebraicPrelim` ([`degreeOf_resultant_le`](lean/LeanFormalizations/PachDeZeeuw/Bezout.lean#L134) →
-  `primitive`/[`irreducible_pair_intersection_bound`](lean/LeanFormalizations/PachDeZeeuw/Bezout.lean#L370) → [`factorized_bezout_bound`](lean/LeanFormalizations/PachDeZeeuw/Bezout.lean#L1167)
-  → [`bezout`](lean/LeanFormalizations/PachDeZeeuw/Bezout.lean#L1308)). **Axiom-clean, 0 `sorry`.** Note: this is the *existential*
+  `primitive`/[`irreducible_pair_intersection_bound`](lean/LeanFormalizations/PachDeZeeuw/Bezout.lean#L371) → [`factorized_bezout_bound`](lean/LeanFormalizations/PachDeZeeuw/Bezout.lean#L1180)
+  → [`bezout`](lean/LeanFormalizations/PachDeZeeuw/Bezout.lean#L1322)). **Axiom-clean, 0 `sorry`.** Note: this is the *existential*
   (`∃ C, …`) form; the **sharp** `≤ d₁·d₂` bound is not yet stated or
   proven -- see `ROADMAP.md`.
 
@@ -457,7 +464,7 @@ is proven, `sorry`-free, and axiom-clean.
 
 These define a `Prop` but do **not** prove it -- accepted classical inputs:
 
-- **`MilnorThom.lean`** -- [`MilnorThom22Statement`](lean/LeanFormalizations/PachDeZeeuw/MilnorThom.lean#L54) (Oleĭnik–Petrovskiĭ / Milnor /
+- **`MilnorThom.lean`** -- [`MilnorThom22Statement`](lean/LeanFormalizations/PachDeZeeuw/MilnorThom.lean#L55) (Oleĭnik–Petrovskiĭ / Milnor /
   Thom connected-components bound).
 - **`CurveSymmetries.lean`** -- [`Lemma25Statement`](lean/LeanFormalizations/PachDeZeeuw/CurveSymmetries.lean#L67) / [`Lemma26Statement`](lean/LeanFormalizations/PachDeZeeuw/CurveSymmetries.lean#L269)
   (symmetries of plane algebraic curves).
