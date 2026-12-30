@@ -30,13 +30,16 @@ on:
   push:
     branches: [main]
     paths:
-      # comparator/** also covers the per-group directories comparator/<Group>/.
-      - 'comparator/**'
-      - 'lean/**'
-      - 'lakefile.toml'
-      - 'lean-toolchain'
-      - '.github/workflows/comparator.yml'
+      - "**/*.lean"
+      - "**/lean-toolchain"
+      - "**/lakefile.toml"
+      - "**/lake-manifest.json"
   pull_request:
+    paths:
+      - "**/*.lean"
+      - "**/lean-toolchain"
+      - "**/lakefile.toml"
+      - "**/lake-manifest.json"
   workflow_dispatch:
 
 # The full group list. To add a group, add its name to this list.
