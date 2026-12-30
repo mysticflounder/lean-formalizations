@@ -9,7 +9,7 @@ DOI: 10.1007/s00454-006-1262-y. (Source of the isosceles-triangle count bound
 `I(P) ≤ (11n²−18n)/12` — eq. (5).)
 
 ## Fetched from
-Local copy (found in `erdos/97/docs/references/`), copied to
+Local copy, copied to
 `docs/references/dumitrescu-2006-distinct-distances-convex-polygon.pdf`. Read
 2026-06-24. No web download.
 

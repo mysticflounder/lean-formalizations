@@ -21,7 +21,7 @@ The single mathematical fact this needs is the rank–nullity bound
 
 because `range ω ≤ ℝ` has dimension at most `1`. This is the content of
 **L4 (ω-rank collapse)** from
-`erdos-98/docs/problem-98-klow-certificate-fires-lemmas-2026-06-04.md`
+an unpublished working note
 (Lemma B, verified chain step 1).
 
 This file states and proves that bound generically: for any finite-dimensional
@@ -38,7 +38,7 @@ abstract injectivity hypothesis it really is — see `pullback_nondegenerate`.
 References:
 * Rank–nullity: `LinearMap.finrank_range_add_finrank_ker`
   (`Mathlib.LinearAlgebra.FiniteDimensional.Lemmas`).
-* `erdos-98/docs/problem-98-klow-certificate-fires-lemmas-2026-06-04.md`,
+* An unpublished working note,
   Lemma B, step 1.
 -/
 
@@ -68,7 +68,7 @@ theorem finrank_ker_functional_ge (ω : W →ₗ[K] K) :
 linear functional, then `dim (ker ω) ≥ 2`: there are always at least two
 independent norm-free pullbacks.
 
-This is `erdos-98/docs/problem-98-klow-certificate-fires-lemmas-2026-06-04.md`,
+This is from an unpublished working note,
 Lemma B, verified chain step 1 ("Rank–nullity: dim ker ω ≥ 2"). -/
 theorem finrank_ker_ge_two_of_finrank_eq_three (ω : W →ₗ[K] K)
     (hW : finrank K W = 3) :

@@ -15,7 +15,7 @@ books or pre-arXiv paywalled journals with no free/legal source.
 | 4 | Fox–Sudakov 2011, *RSA* 38 | `FoxSudakov_…_0909.3271v2.pdf` → `fox-sudakov-2011.md` | vendored (arXiv) | ✅ |
 | 5 | Petridis 2012, *Combinatorica* 32(6) | `petridis-2012-plunnecke-product-sets.pdf` → `petridis-2012.md` | arXiv 1101.3507 | ✅ |
 | 6 | Reiher–Schoen 2024, *Combinatorica* 44(3) | `reiher-schoen-2024-note-bsg.pdf` → `reiher-schoen-2024.md` | arXiv 2308.10245 | ✅ |
-| 7 | Erdős 1946, *Amer. Math. Monthly* 53 | `erdos-1946-distinct-distances.pdf` → `erdos-1946.md` | local (erdos-97-96) | ✅ |
+| 7 | Erdős 1946, *Amer. Math. Monthly* 53 | `erdos-1946-distinct-distances.pdf` → `erdos-1946.md` | local copy | ✅ |
 | 8 | Pach–de Zeeuw 2017, *CPC* 26(1) | `PachDeZeeuw_…_20151031.tex` → `pach-dezeeuw-2017.md` | vendored (arXiv) | ✅ |
 | 9 | Elekes–Sharir 2011, *CPC* 20(4) | `elekes-sharir-2011-incidences-3d-distinct-distances.pdf` → `elekes-sharir-2011.md` | arXiv 1005.0982 | ✅ |
 | 10 | Guth–Katz 2015, *Ann. of Math.* 181(1) | `guth-katz-2015-erdos-distinct-distances.pdf` → `guth-katz-2015.md` | arXiv 1011.4105 | ✅ |
@@ -32,8 +32,8 @@ books or pre-arXiv paywalled journals with no free/legal source.
 | 21 | Lund–Sheffer–de Zeeuw 2016, *DCG* 56(2) | `lund-sheffer-de-zeeuw-2016-bisector-energy.pdf` → `lund-sheffer-de-zeeuw-2016.md` | arXiv 1411.6868 | ✅ |
 | 22 | Erdős–Füredi–Pach–Ruzsa 1993, *Discrete Math.* 111 | — | paywalled journal, no arXiv | 🔲 |
 | 23 | Solymosi–Tao 2012, *DCG* 48(2) | `solymosi-tao-2012-incidence-higher-dimensions.pdf` → `solymosi-tao-2012.md` | arXiv 1103.2926 | ✅ |
-| 24 | Dumitrescu 2006, *DCG* 36(4) | `dumitrescu-2006-distinct-distances-convex-polygon.pdf` → `dumitrescu-2006.md` | local (erdos/97) | ✅ |
-| 25 | Nivasch–Pach–Pinchasi–Zerbib 2013, *J. Comput. Geom.* 4(1) | `nivasch-pach-pinchasi-zerbib-2013-…polygon.pdf` → `nivasch-pach-pinchasi-zerbib-2013.md` | local (erdos/97) + corpus | ✅ |
+| 24 | Dumitrescu 2006, *DCG* 36(4) | `dumitrescu-2006-distinct-distances-convex-polygon.pdf` → `dumitrescu-2006.md` | local copy | ✅ |
+| 25 | Nivasch–Pach–Pinchasi–Zerbib 2013, *J. Comput. Geom.* 4(1) | `nivasch-pach-pinchasi-zerbib-2013-…polygon.pdf` → `nivasch-pach-pinchasi-zerbib-2013.md` | local copy + corpus | ✅ |
 | 26 | Milnor 1964, *Proc. AMS* 15(2) | `milnor-1964-betti-numbers-real-varieties.pdf` → `milnor-1964.md` | AMS open-access | ✅ |
 | 27 | Thom 1965, *Diff. and Comb. Topology* | — | book chapter (Princeton); corroborated in Milnor 1964 | 🔲 |
 | 28 | Oleĭnik–Petrovskiĭ 1949, *Izv. Akad. Nauk SSSR* 13 | — | pre-internet journal, no free source | 🔲 |

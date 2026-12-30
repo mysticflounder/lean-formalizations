@@ -9,7 +9,7 @@ import Mathlib
 # Affine graph + conic normal form (generic linear-algebra lemma L5)
 
 This file formalises the linear-algebra / quadratic-form core of **L5** from
-`erdos-98/docs/problem-98-klow-certificate-fires-lemmas-2026-06-04.md`
+an unpublished working note
 (Lemma B, verified chain steps 2 + 4).
 
 Set-up. A same-ruling packet lives in an affine subspace `U ⊆ ℝ² × ℝ²` of
@@ -41,7 +41,7 @@ level (`PlaneCurve` interface); it is not re-proven here.
 References:
 * `Matrix.dotProduct_mulVec`, `Matrix.vecMul_transpose`
   (`Mathlib.Data.Matrix.Mul`).
-* `erdos-98/docs/problem-98-klow-certificate-fires-lemmas-2026-06-04.md`,
+* An unpublished working note,
   Lemma B, steps 2 + 4.
 -/
 

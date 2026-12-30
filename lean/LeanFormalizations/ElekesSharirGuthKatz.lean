@@ -31,6 +31,6 @@ program aimed at beating the ceiling are research/strengthening work and are
 **not** imported here. The open energy bound enters only as an explicit `Prop`
 hypothesis on the top theorem, never as an axiom or `sorry`.
 
-Imported from the sibling `esgk-on3` repository (base layer only). Declarations
+Imported from a separate project (base layer only). Declarations
 live in `namespace Esgk`.
 -/

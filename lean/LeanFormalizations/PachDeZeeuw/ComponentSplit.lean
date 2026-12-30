@@ -11,7 +11,7 @@ import LeanFormalizations.PachDeZeeuw.AlgebraicPrelim
 # Component split for bounded-degree plane curves (generic lemma L2)
 
 This file states **L2** from
-`erdos-98/docs/problem-98-klow-certificate-fires-lemmas-2026-06-04.md`
+an unpublished working note
 (Lemma A, verified chain step 5 "Repair 2 — component split before PdZ"):
 
 > A bounded-degree plane algebraic curve has boundedly many irreducible

@@ -9,7 +9,7 @@ import Mathlib
 # Ruling skewness exclusion (generic line-geometry lemma L3)
 
 This file formalises the Elekes–Sharir (ES) line geometry behind **L3** from
-`erdos-98/docs/problem-98-klow-certificate-fires-lemmas-2026-06-04.md`
+an unpublished working note
 (Lemma B, verified chain step 3).
 
 For an ordered pair `(p, q)` of plane points the ES line in motion space
@@ -38,7 +38,7 @@ in `atMostOneLine_of_skewRuling_isometryGraph`: a ruling whose lines are
 pairwise skew can contain **at most one** ES line of a fixed isometry graph.
 
 References:
-* `erdos-98/docs/problem-98-klow-certificate-fires-lemmas-2026-06-04.md`,
+* An unpublished working note,
   Lemma B, step 3.
 * ES line / intersection criterion: ibid., §"Lemma B" preamble.
 -/
@@ -166,7 +166,7 @@ theorem intersect_or_parallel_of_isometryGraph {g : P2 → P2}
 in `S : Set (P2 × P2)`) as forming a **pairwise-skew ruling**: any two distinct
 members are neither intersecting nor parallel. This encodes the genuine `ℝ³`
 fact that distinct lines in one ruling of an irreducible doubly ruled quadric are
-pairwise skew (`erdos-98/docs/problem-98-klow-certificate-fires-lemmas-2026-06-04.md`,
+pairwise skew (unpublished working note,
 Lemma B step 3); we take it as a hypothesis rather than re-deriving regulus
 geometry. -/
 def PairwiseSkewRuling (S : Set (P2 × P2)) : Prop :=

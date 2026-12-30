@@ -69,7 +69,7 @@ EOF
   defs: `lowerCamelCase`. Follow mathlib's `foo_of_bar`/`foo_eq_bar` naming.
 - Put results in the most fitting existing namespace (additive-combinatorics →
   `Finset`; Euclidean → `EuclideanGeometry`). Do not reintroduce project-ism
-  namespaces (`.PDZ`, `.ST`, `External`, `Erdos98Proof`) — these were renamed
+  namespaces (`.PDZ`, `.ST`, `External`) — these were renamed
   out (now `PachDeZeeuw` / `PachSharir.SzemerediTrotter` / `PlaneCurve`).
 - Do not bake paper numbers / source-project jargon ("Branch2", "ledger",
   "endpoint", "honest", "Card BR-3a", "EU-N", "route-(B)") into public

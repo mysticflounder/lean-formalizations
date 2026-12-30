@@ -9,7 +9,7 @@ no. 1, 1–12. DOI: 10.20382/jocg.v4i1a1. arXiv:1207.1266. (Credits Dumitrescu's
 `(11n²−18n)/12` bound and sharpens it.)
 
 ## Fetched from
-Local copy (found in `erdos/97/docs/references/`), copied to
+Local copy, copied to
 `docs/references/nivasch-pach-pinchasi-zerbib-2013-distinct-distances-convex-polygon.pdf`.
 Also the ingested corpus `fox-pach-2012-arxiv-1207-1266` (arXiv:1207.1266). Read
 2026-06-24. No web download.

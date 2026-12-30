@@ -9,7 +9,7 @@ import Mathlib
 # Two-pinned determinant identities (generic algebra lemma L1)
 
 This file isolates the algebraic identity used in **L1** from
-`erdos-98/docs/problem-98-klow-certificate-fires-lemmas-2026-06-04.md`
+an unpublished working note
 (Lemma A, verified chain step 3):
 
 > For two pinned pairs, the determinant `det(a₁ − 2w, a₂ − 2w)` is affine-linear
@@ -40,7 +40,7 @@ as a bounded-degree rational function of `w`.
   would have needed a separate rational-parametrization setup.
 
 References:
-* `erdos-98/docs/problem-98-klow-certificate-fires-lemmas-2026-06-04.md`,
+* An unpublished working note,
   Lemma A, step 3.
 -/
 

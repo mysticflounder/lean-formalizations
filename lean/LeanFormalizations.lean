@@ -25,12 +25,11 @@ import LeanFormalizations.Geometry.Euclidean.IsometryClassification
 -- Odd-n emptiness of the Cayley equal-distance variety (gauged cyclic Cayley
 -- design ℓ(i,j)=i+j on ZMod n): work in progress, headline theorem currently
 -- `sorry`-scoped into the n≥17 analytic case and the n∈{7,...,15} finite
--- case (see module docstring). Formalization of erdos-98's
--- docs/problem-98-klow-odd-cayley-emptiness-2026-06-25.md.
+-- case (see module docstring).
 import LeanFormalizations.Geometry.Euclidean.CayleyDesignEmptiness
 -- Near Enemy Theorem for Bisector Energy: full chain from generic-projection
 -- algebra and sphere-slice rigidity to the unconditional existence theorem
--- (complete, axiom-clean). Canonical home; consumed by erdos-98 as a lake dep.
+-- (complete, axiom-clean).
 import LeanFormalizations.Geometry.Euclidean.NearEnemyTheorem
 
 -- Convex geometry: line-slices of convex sets + a simple convex polygon model
@@ -56,7 +55,7 @@ import LeanFormalizations.Geometry.ElekesSharir.ChordCurve
 -- eq. (5); cap-decomposition method of Fox–Pach). Headline theorem
 -- `IsoscelesCounting.iCount_le_of_convexIndep_circumscribed` in
 -- `CGN/CGN8.lean`; importing it pulls the full dependency closure. Extracted
--- from the erdos-97-96 project (problem-specific lower-bound / K4 / descent
+-- from a separate project (problem-specific lower-bound / K4 / descent
 -- machinery deliberately NOT ported).
 import LeanFormalizations.Geometry.IsoscelesCounting.CGN.CGN8
 
@@ -65,7 +64,7 @@ import LeanFormalizations.Geometry.IsoscelesCounting.CGN.CGN8
 -- Cauchy–Schwarz bridge, and the elementary (E1)/(E2) O(n³) energy ceiling.
 -- The open extremal-energy target M(n) and the D7.2 strengthening program are
 -- research work and are deliberately NOT imported. Declarations in `namespace
--- Esgk`. Imported from the sibling esgk-on3 repo.
+-- Esgk`. Imported from a separate project.
 import LeanFormalizations.ElekesSharirGuthKatz
 
 -- Pach–de Zeeuw program: distinct distances on algebraic curves, and the

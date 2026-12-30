@@ -8,7 +8,7 @@ Erdős, P. "On sets of distances of n points." *Amer. Math. Monthly* **53**
 problem.)
 
 ## Fetched from
-Local copy (found in `erdos-97-96/docs/refs/erdos-1946-03.pdf`), copied to
+Local copy, copied to
 `docs/references/erdos-1946-distinct-distances.pdf`. Read 2026-06-24. No web download.
 
 ## Verification

@@ -23,9 +23,9 @@ math-projects, or download — then verify metadata + content for each.
 
 | Reference | How sourced | Local path searched / arXiv ID |
 |---|---|---|
-| Erdős 1946 | local | `erdos-97-96/docs/refs/erdos-1946-03.pdf` |
-| Dumitrescu 2006 | local | `erdos/97/docs/references/dumitrescu-2006-…polygon.pdf` |
-| NPPZ 2013 | local + ingested corpus | `erdos/97/docs/references/…`; corpus `fox-pach-2012-arxiv-1207-1266` |
+| Erdős 1946 | local | local copy from a separate project |
+| Dumitrescu 2006 | local | local copy from a separate project |
+| NPPZ 2013 | local + ingested corpus | local copy from a separate project; corpus `fox-pach-2012-arxiv-1207-1266` |
 | Petridis 2012 | download | arXiv:1101.3507 |
 | Reiher–Schoen 2024 | download | arXiv:2308.10245 |
 | Elekes–Sharir 2011 | download | arXiv:1005.0982 |
